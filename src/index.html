@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <span id="Loading">Loading</span>
+        <div id="lineprofile" style="display: none;">
+            <div id="lineName">Hello name </div>
+            <div id="lineUID"> UID : your ID</div>
+        </div>
+        <button id="Logout" onclick="logout()">Logout</button>
+    </div>
+    <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/versions/2.22.3/sdk.js"></script>
+    <script>
+
+        //login
+        const main = async () => {
+            await liff.init({ liffId: '2008890027-R42r6KlE' })
+            if (!liff.isLoggedIn()) {
+                liff.login()
+                return false
+            }
+            const profile = await liff.getProfile()
+            Loading.style.display='none'
+            lineName.textContent = `Hello ${profile.displayName}`
+            lineUID.textContent = `UID: ${profile.userId}`
+            lineprofile.style.display='block'
+            //ถ้าlogin แล้วจะต้อองแสดงอันนี้
+            console.log('login ture', profile)
+        }
+        //logout
+        const logout = async () => {
+            liff.logout()
+            window.location.reload()
+        }
+        main()
+    </script>
+</body>
+
+</html>
